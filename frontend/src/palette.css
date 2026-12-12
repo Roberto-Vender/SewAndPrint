@@ -1,0 +1,119 @@
+:root {
+  --ink: var(--color-ink);
+  --muted: #718096;
+  --line: #252525;
+  --paper: var(--color-paper);
+  --page: var(--color-page);
+  --teal: var(--color-brand);
+  --mint: #9bc9ff;
+  --orange: #147ff5;
+  --blush: #eaf3ff;
+  --pink: #73afff;
+  --green: var(--color-brand);
+  --green-dark: var(--color-sidebar);
+  --green-soft: #eaf3ff;
+  --terra: #4e9aff;
+  --amber: #147ff5;
+  color-scheme: only light;
+  color: var(--color-ink);
+  background: var(--color-page);
+}
+html, body, #root, .app-layout, .main-area, .page-content { color-scheme: only light; background: #e8e9eb !important; }
+.sidebar { color: #f4f8ff; background: var(--color-sidebar); }
+.brand-copy strong span { color: var(--color-brand); }
+.brand-copy small, .shop-switcher small, .owner-card small { color: #afc5e2; }
+.shop-avatar { color: #0b4ea2; background: #b9d8ff; }
+.shop-switcher { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.055); }
+.nav-group { color: #9eb9da; }
+.nav-link { color: #e0ebf8; }
+.nav-link:hover { background: rgba(255,255,255,.1); }
+.nav-active { color: #fff; background: rgba(20,127,245,.24); box-shadow: inset 3px 0 #48a0ff; }
+.nav-active > svg { color: #69afff; }
+.nav-count { color: #fff; background: rgba(20,127,245,.45); }
+.owner-card { border-color: rgba(255,255,255,.17); }
+.owner-avatar, .topbar-avatar { color: #0755ad; background: #dcecff; }
+.sidebar-footnote { color: #afc5e2; }
+.main-area, .page-content { background: #e8e9eb !important; }
+.topbar { border-color: #e3eaf4; background: rgba(255,255,255,.97); }
+.breadcrumbs strong { color: #315c8e; }
+.page-eyebrow, .section-kicker { color: #147ff5; }
+.page-heading-row h1 { color: #18375c; }
+.button-primary { color: #fff; background: var(--color-accent); box-shadow: 0 2px 4px rgba(20,87,165,.18); }
+.button-primary:hover:not(:disabled) { background: #0867d5; }
+.button-outline { border-color: #d7e2f0; color: #245b9d; }
+.button-outline:hover { border-color: #8cbcf3; background: #f1f7ff; }
+.button-light { color: #174d88; background: #eaf3ff; }
+.button-light:hover { background: #dcecff; }
+.welcome-banner { color: #fff; background: linear-gradient(108deg, #07111f 0%, #073b78 60%, #147ff5 100%); }
+.welcome-tag { color: #d5e8ff; }
+.welcome-tag span { background: #72b2ff; }
+.welcome-copy p { color: #e0edff; }
+.banner-index { color: #d5e8ff; }
+.banner-index span { color: #8bc1ff; }
+.fabric-circle { border-color: rgba(221,237,255,.34); }
+.sun-shape { border-color: rgba(255,255,255,.8); background: radial-gradient(circle at 42% 39%, #fff 0, #a9d1ff 58%, #4e9aff 100%); box-shadow: 0 0 0 9px rgba(221,237,255,.11), 0 0 0 22px rgba(135,190,255,.1); }
+.needle-shape, .needle-shape::before { border-color: #fff; background-color: #fff; }
+.thread-line { border-color: rgba(221,237,255,.75); }
+.panel, .stat-card, .job-ticket, .queue-card, .reorder-card { border-color: #252525 !important; background-color: #d7d9dc !important; }
+.topbar, .panel, .stat-card, .job-ticket, .queue-card, .reorder-card, .data-panel, .recent-row, .alert-row, .panel-link, .data-table td, .inventory-summary, .table-toolbar, .modal-header, .modal-footer, .detail-summary, .history-block, .stock-history-row { border-color: #252525 !important; }
+.stat-orbit, .stat-orbit::after { border-color: #606060; }
+.stat-value, .panel-heading h2, .recent-main strong, .data-table td > strong, .page-heading-row h1 { color: #203b5d; }
+.stat-green, .stat-blue, .stat-amber, .stat-purple { color: #126bd0; background: #edf5ff; }
+.stat-orbit, .orbit-amber, .orbit-purple { border-color: #dceaff; }
+.data-table thead { background: #f4f8fe; }
+.data-table td { border-color: #e6edf6; }
+.data-table tbody tr:hover { background: #f5f9ff; }
+.product-avatar, .queue-token { color: #126bd0; background: #e8f2ff; }
+.text-button, .panel-link, .proof-link, .add-requirement { color: #126bd0; }
+.text-button:hover, .panel-link:hover, .add-requirement:hover { color: #084f9f; }
+.order-number, .ticket-number { color: #1475df; }
+.status-pending, .status-sewing, .status-printing, .status-quality_check, .status-packing, .status-completed { border-color: #cfe2fb; color: #155da8; background: #edf5ff; }
+.alert-symbol, .low-label, .mini-count-warn, .inventory-status-low { color: #1769bd; background: #eaf3ff; }
+.all-clear-mark, .inventory-status { color: #126bd0; }
+.inventory-status-low i, .inventory-legend .legend-low { background: #147ff5; }
+.stage-dot, .stage-sewing, .stage-printing, .stage-quality_check, .stage-packing, .stage-completed { background: #147ff5; }
+.queue-meta .queue-stock-ready, .queue-meta .queue-stock-short { color: #1769bd; }
+.alert-intro { border-color: #d5e7fc; background: #f3f8ff; }
+.alert-intro-icon { color: #126bd0; background: #e4f0ff; }
+.bar-sewing, .bar-printing, .bar-quality_check, .bar-packing, .bar-completed { background: #147ff5 !important; }
+.modal-header, .modal-footer { border-color: #e1e9f3; }
+.form-section-title > span { color: #126bd0; background: #e8f2ff; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: #79b4fa; box-shadow: 0 0 0 3px rgba(20,127,245,.12); }
+.workflow-done > span { border-color: #147ff5; background: #147ff5; }
+.workflow-done:not(:last-child)::after { background: #9bc9ff; }
+.workflow-current > span { border-color: #147ff5; color: #fff; background: #147ff5; }
+.toast { border-color: #d5e7fc; }
+.toast-icon { color: #126bd0; background: #e8f2ff; }
+.stat-card, .recent-panel, .alert-panel { border-color: #3a4654 !important; background: #101820 !important; color: #fff; }
+.stat-card .stat-label, .recent-panel .recent-main strong, .recent-panel .panel-heading h2, .alert-panel .panel-heading h2, .alert-info strong { color: #fff; }
+.stat-card .stat-value { color: #fff; }
+.stat-card .stat-note, .recent-panel .recent-main small, .recent-panel .recent-qty, .alert-info small { color: #c6d2e0; }
+.recent-panel .recent-row, .alert-panel .alert-row, .alert-panel .panel-link { border-color: #495563 !important; }
+.alert-panel .low-label { color: #75b5ff; }
+.stat-card .stat-orbit, .stat-card .stat-orbit::after { border-color: #516071; }
+.panel, .job-ticket, .queue-card, .reorder-card, .tracking-column, .tracking-card { border-color: #3a4654 !important; background: #101820 !important; color: #f4f8ff; }
+.panel-heading h2, .queue-title button, .reorder-card h3, .tracking-column-head strong, .tracking-card > strong, .ticket-customer strong, .product-rank > div strong, .product-rank > b { color: #fff; }
+.queue-body > p, .queue-meta, .queue-total, .queue-rank small, .tracking-card > small, .tracking-card-bottom, .tracking-column-head > span:last-child, .stage-empty, .reorder-card > p, .stock-meter > div:first-child, .meter-labels, .reorder-advice span, .reorder-advice strong, .bar-title, .bar-title strong, .rank-number, .product-rank > div small, .product-rank > b small, .report-footnote { color: #c6d2e0; }
+.tracking-column-head, .reorder-advice, .product-rank, .bar-title { border-color: #495563 !important; }
+.tracking-card { color: #f4f8ff; }
+.tracking-card-number, .ticket-number, .order-number, .ticket-number { color: #78b8ff; }
+.data-table th { color: #bdcce0; }
+.data-table td, .inventory-summary-label, .inventory-legend, .filter-label, .inventory-category-filter, .subtle-count { color: #e0e8f2; }
+.data-table td > strong, .data-table td > small, .inventory-table td > strong span, .inventory-status { color: #f4f8ff; }
+.data-table thead { background: #1a2633; }
+.data-table tbody tr:hover { background: #1a2633; }
+.inventory-summary { border-color: #495563 !important; }
+.queue-rank, .product-avatar, .queue-token { color: #8bc2ff; background: #1b3551; }
+.empty-state strong, .empty-state p, .empty-mark, .ticket-customer small, .ticket-details, .ticket-footer, .detail-link { color: #d4deeb; }
+.ticket-footer { border-color: #495563 !important; background: #17212c; }
+.alert-intro { color: #f4f8ff; }
+.alert-intro strong, .alert-intro small { color: #e4edf8; }
+.stock-meter > div:first-child strong { color: #fff; }
+.meter-track, .bar-track { background: #394655; }
+.bar-row, .bar-report, .product-rank-list { color: #f4f8ff; }
+.mini-count, .mini-count-warn { color: #9acaff; background: #1b3551; }
+.note-icon { color: #8bc2ff; background: #1b3551; }
+.bottom-note strong, .bottom-note small, .build-stamp { color: #526174; }
+@media (max-width: 820px) {
+  .sidebar { box-shadow: 9px 0 32px rgba(7,45,93,.2); }
+}

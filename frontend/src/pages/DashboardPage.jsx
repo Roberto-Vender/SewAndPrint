@@ -1,0 +1,21 @@
+import { currency, statusClass } from '../lib/appData.js'
+import { EmptyState, StatCard } from '../components/common.jsx'
+import Icon from '../components/Icon.jsx'
+
+export default function DashboardPage({ dashboard, orders, materials, openOrder, goTo }) {
+  const stats = dashboard?.stats || {}
+  return <>
+    <section className="welcome-banner"><div className="welcome-copy"><div className="welcome-tag"><span /> YOUR DAILY BRIEF</div><h2>Make today<br />count.</h2><p>Keep every custom order moving, one step at a time.</p><button className="button button-light" onClick={() => goTo('production')}>Open production queue <Icon name="arrow" size={15} /></button></div><div className="welcome-art" aria-hidden="true"><div className="fabric-circle circle-one" /><div className="fabric-circle circle-two" /><div className="sun-shape" /><div className="needle-shape" /><div className="thread-line" /></div><div className="banner-index">01 <span>/</span> DAILY OVERVIEW</div></section>
+    <section className="stat-grid">
+      <StatCard label="Active orders" value={stats.active_orders ?? '—'} note={`${stats.pending_orders ?? 0} waiting to start`} icon="receipt" tone="green" />
+      <StatCard label="In production" value={stats.in_production ?? '—'} note="Moving through the shop" icon="layers" tone="blue" />
+      <StatCard label="Low stock items" value={stats.low_stock_materials ?? '—'} note={stats.low_stock_materials ? 'Reorder attention needed' : 'All materials look good'} icon="box" tone={stats.low_stock_materials ? 'amber' : 'green'} />
+      <StatCard label="Payments this month" value={stats.payments_this_month == null ? '—' : currency.format(stats.payments_this_month)} note={`${stats.completed_this_month ?? 0} orders completed`} icon="chart" tone="purple" />
+    </section>
+    <section className="dashboard-grid">
+      <div className="panel recent-panel"><div className="panel-heading"><div><p className="section-kicker">FRESH OFF THE PRESS</p><h2>Recent orders</h2></div><button className="text-button" onClick={() => goTo('orders')}>All orders <Icon name="arrow" size={14} /></button></div>{orders.length ? <div className="recent-list">{orders.slice(0, 5).map((order) => <button className="recent-row" key={order.id} onClick={() => openOrder(order)}><span className="product-avatar">{order.product_name?.slice(0, 1).toUpperCase()}</span><span className="recent-main"><strong>{order.product_name}</strong><small>{order.order_number} <span>·</span> {order.customer_name}</small></span><span className="recent-qty">×{order.quantity}</span><span className={statusClass(order.status)}>{order.status_label}</span><Icon name="chevron" size={14} /></button>)}</div> : <EmptyState title="No orders yet" detail="Create your first customer order to get started." />}</div>
+      <div className="panel alert-panel"><div className="panel-heading"><div><p className="section-kicker">KEEP THINGS MOVING</p><h2>Stock watch</h2></div><span className={`mini-count ${materials.length ? 'mini-count-warn' : ''}`}>{materials.length}</span></div>{materials.length ? <div className="alert-list">{materials.slice(0, 4).map((material) => <div className="alert-row" key={material.id}><span className="alert-symbol"><Icon name="alert" size={15} /></span><div className="alert-info"><strong>{material.name}</strong><small>{material.stock_quantity} {material.unit} left <span>·</span> reorder at {material.reorder_point}</small></div><span className="low-label">LOW</span></div>)}</div> : <div className="all-clear"><span className="all-clear-mark"><Icon name="check" size={17} /></span><div><strong>Stock is looking good</strong><small>No materials need a reorder right now.</small></div></div>}<button className="panel-link" onClick={() => goTo('inventory')}>View inventory <Icon name="arrow" size={14} /></button></div>
+    </section>
+    <section className="dashboard-bottom"><div className="bottom-note"><span className="note-icon"><Icon name="clock" size={17} /></span><div><strong>{stats.overdue_orders || 0} orders past their promised date</strong><small>Keep customers in the loop if a job needs extra time.</small></div><button onClick={() => goTo('tracking')} className="text-button">Review <Icon name="arrow" size={14} /></button></div><div className="build-stamp">SEWN WITH CARE <span>✳</span> CEbu CITY</div></section>
+  </>
+}

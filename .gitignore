@@ -1,0 +1,36 @@
+.npm-cache/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Dependencies and generated build output
+backend/vendor/
+backend/node_modules/
+backend/public/build/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite-cache/
+frontend/.vite-cache-*/
+frontend/src/lib/test.tmp
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Dependencies and generated build output
+backend/vendor/
+backend/node_modules/
+backend/public/build/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite-cache/
+frontend/.vite-cache-*/

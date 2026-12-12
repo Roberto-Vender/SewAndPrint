@@ -1,0 +1,8 @@
+export { default as AlertsPage } from './AlertsPage.jsx'
+export { default as DashboardPage } from './DashboardPage.jsx'
+export { default as InventoryPage } from './InventoryPage.jsx'
+export { default as OrdersPage } from './OrdersPage.jsx'
+export { default as ProductionPage } from './ProductionPage.jsx'
+export { default as ReportsPage } from './ReportsPage.jsx'
+export { default as TicketsPage } from './TicketsPage.jsx'
+export { default as TrackingPage } from './TrackingPage.jsx'
