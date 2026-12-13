@@ -14,6 +14,39 @@ function addBox(parent, size, position, color, options = {}) {
   return mesh
 }
 
+function addDigitalDisplay(parent, x, y, z, width, height, options = {}) {
+  const { accent = 0x62b8ef, status = 0x78c28d, warning = false, mounted = false } = options
+  const depth = 0.055
+  const screenZ = z + depth / 2 + 0.008
+
+  addBox(parent, [width, height, depth], [x, y, z], 0x263e56)
+  addBox(parent, [width - 0.045, height - 0.045, 0.012], [x, y, screenZ], 0x0d243a)
+  addBox(parent, [width * 0.44, 0.025, 0.009], [x - width * 0.18, y + height * 0.31, screenZ + 0.012], accent, {
+    emissive: accent,
+    emissiveIntensity: 0.12,
+  })
+  addBox(parent, [width * 0.12, 0.035, 0.009], [x + width * 0.34, y + height * 0.31, screenZ + 0.012], warning ? 0xd96d63 : status, {
+    emissive: warning ? 0xd96d63 : status,
+    emissiveIntensity: 0.18,
+  })
+
+  for (let index = 0; index < 3; index += 1) {
+    const rowY = y + height * 0.08 - index * height * 0.22
+    const rowStatus = warning && index === 0 ? 0xd96d63 : index === 2 ? status : accent
+    addBox(parent, [width * 0.82, height * 0.12, 0.008], [x, rowY, screenZ + 0.01], 0x193750)
+    addBox(parent, [width * 0.07, height * 0.07, 0.009], [x - width * 0.34, rowY, screenZ + 0.016], rowStatus, {
+      emissive: rowStatus,
+      emissiveIntensity: 0.16,
+    })
+    addBox(parent, [width * (index === 1 ? 0.36 : 0.48), height * 0.035, 0.009], [x - width * 0.04, rowY, screenZ + 0.016], 0x8eabc4)
+  }
+
+  if (!mounted) {
+    addBox(parent, [width * 0.12, 0.16, 0.045], [x, y - height / 2 - 0.08, z], 0x526a84)
+    addBox(parent, [width * 0.38, 0.025, 0.13], [x, y - height / 2 - 0.16, z + 0.015], 0x526a84)
+  }
+}
+
 function addPerson(parent, x, z, color, role = 'staff') {
   const person = new THREE.Group()
   person.position.set(x, 0.18, z)
@@ -125,11 +158,7 @@ function addStationProps(group, kind, color) {
     addBox(group, [0.1, 0.52, 0.1], [0.2, 0.26, 0.16], 0x526a84)
     addPerson(group, 0.48, 0, color, 'owner')
     if (kind === 'notebook') addBox(group, [0.3, 0.045, 0.22], [-0.24, 0.61, 0], 0xe9a66f)
-    if (kind === 'ticket') {
-      addBox(group, [0.3, 0.045, 0.22], [-0.24, 0.61, 0], 0x75b8f5)
-      addBox(group, [0.21, 0.02, 0.025], [-0.24, 0.645, -0.055], 0xe8f2fc)
-      addBox(group, [0.18, 0.02, 0.025], [-0.24, 0.645, 0], 0xe8f2fc)
-    }
+    if (kind === 'ticket') addDigitalDisplay(group, -0.24, 0.91, 0.08, 0.45, 0.32)
     return
   }
 
@@ -141,24 +170,23 @@ function addStationProps(group, kind, color) {
     for (const y of [0.3, 0.66, 0.98]) addBox(group, [0.82, 0.07, 0.68], [0, y, 0], 0x607a95)
     addBox(group, [0.25, 0.25, 0.24], [-0.2, 0.48, -0.09], kind === 'alert' ? 0xb94f5e : 0x78a783)
     addBox(group, [0.25, 0.25, 0.24], [0.18, 0.82, 0.08], 0xc49b63)
+    if (kind === 'alert') addDigitalDisplay(group, 0.02, 1.21, 0.31, 0.48, 0.3, { warning: true, mounted: true })
     return
   }
 
-  if (kind === 'workshop') {
+  if (kind === 'workshop' || kind === 'digital-workshop') {
     addPerson(group, -0.22, 0.08, color, 'worker')
     addBox(group, [0.9, 0.12, 0.5], [0.23, 0.52, 0], 0x657d96)
     addBox(group, [0.1, 0.5, 0.1], [-0.12, 0.25, -0.16], 0x526a84)
     addBox(group, [0.1, 0.5, 0.1], [0.58, 0.25, 0.16], 0x526a84)
     addBox(group, [0.34, 0.28, 0.28], [0.22, 0.72, 0], 0xd4e2ed)
     addBox(group, [0.15, 0.15, 0.17], [0.28, 0.91, 0], 0x5ca7dc)
+    if (kind === 'digital-workshop') addDigitalDisplay(group, 0.55, 0.845, 0.17, 0.25, 0.19)
     return
   }
 
   if (kind === 'board') {
-    addBox(group, [0.78, 0.7, 0.1], [0, 0.83, -0.2], 0x35668a)
-    for (const [x, color] of [[-0.24, 0x6daee3], [0, 0x7dbb86], [0.24, 0xd8ad5a]]) {
-      addBox(group, [0.15, 0.21, 0.04], [x, 0.86, -0.13], color)
-    }
+    addDigitalDisplay(group, 0, 0.85, -0.2, 0.78, 0.62, { mounted: true })
     addPerson(group, 0, 0.24, color, 'owner')
     return
   }
