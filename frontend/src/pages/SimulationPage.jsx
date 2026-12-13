@@ -24,9 +24,9 @@ const steps = [
     toBe: 'Owner enters the order and creates a pending job ticket.',
   },
   {
-    title: 'Queue the work',
-    asIs: 'Earlier down payments are handled first.',
-    toBe: 'The system queues orders FIFO by down-payment time.',
+    title: 'Prioritize by down payment',
+    asIs: 'The owner gives priority to the customer who paid the down payment first.',
+    toBe: 'The system places paid orders in line by down-payment received time, so the first customer to pay is next, even if another order was entered earlier.',
   },
   {
     title: 'Check materials',
@@ -79,7 +79,7 @@ const flows = [
     accent: 0x63b7e8,
     stations: [
       { label: 'Customer', kind: 'customer', personColor: 0x729bd0 },
-      { label: 'Job ticket + FIFO', kind: 'ticket', personColor: 0x63b7e8 },
+      { label: 'Job ticket + paid-first queue', kind: 'ticket', personColor: 0x63b7e8 },
       { label: 'Reorder alert', kind: 'alert' },
       { label: 'Workers', kind: 'workshop', personColor: 0x78a783 },
       { label: 'Tracking board', kind: 'board', personColor: 0x78a783 },
