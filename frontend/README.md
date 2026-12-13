@@ -1,16 +1,15 @@
-# React + Vite
+# TicketFlow frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## System
 
-Currently, two official plugins are available:
+Run the TicketFlow system locally with `npm run dev`. Build it with `npm run build`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Standalone process simulation
 
-## React Compiler
+The AS-IS vs. TO-BE walkthrough is a separate static website and is not included in the TicketFlow system navigation.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Preview it locally with `npm run dev:simulation`.
+- Create a deployment-ready site with `npm run build:simulation`.
+- Upload the contents of `dist-simulation` to the document root of a static web host. The site does not require the TicketFlow API or administrator login.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Run `npm run lint` to check the frontend.

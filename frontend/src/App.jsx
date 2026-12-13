@@ -204,6 +204,7 @@ function Workspace({ onLogout }) {
 
   const lowStockMaterials = materials.filter((material) => material.is_low_stock)
   const currentPage = navigation.find((item) => item.id === page)
+  const isNavyPage = page === 'dashboard' || page === 'reports'
 
   return (
     <div className="app-layout" style={designColors}>
@@ -231,8 +232,8 @@ function Workspace({ onLogout }) {
 
       {mobileNavOpen && <button className="nav-backdrop" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation" />}
 
-      <div className="main-area">
-        <header className="topbar">
+      <div className={`main-area ${isNavyPage ? 'navy-mode' : ''}`}>
+        <header className={`topbar ${isNavyPage ? 'navy-topbar' : ''}`}>
           <button className="mobile-menu icon-button" onClick={() => setMobileNavOpen(true)} aria-label="Open navigation"><Icon name="menu" /></button>
           <div className="breadcrumbs"><span>Workspace</span><Icon name="chevron" size={13} /><strong>{currentPage?.label || 'Dashboard'}</strong></div>
           <div className="topbar-right"><span className="today-label"><Icon name="clock" size={15} /> {dateLabel(todayInput())}</span><button className="signout-button" onClick={onLogout}>Sign out</button><button className="topbar-avatar" title="Shop owner">O</button></div>
@@ -241,14 +242,14 @@ function Workspace({ onLogout }) {
         <main className="page-content">
           <div className="page-heading-row">
             <div><p className="page-eyebrow">{page === 'dashboard' ? 'SHOP OVERVIEW' : 'WORKSPACE / '+(currentPage?.label?.toUpperCase() || '')}</p><h1>{pageTitle(page)}</h1><p className="page-subtitle">{pageSubtitle(page)}</p></div>
-            <div className="heading-actions">
+            {page !== 'dashboard' && <div className="heading-actions">
               {page === 'orders' || page === 'tickets' ? <button className="button button-primary" onClick={() => setModal('new-order')}><Icon name="plus" size={17} /> New order</button> : null}
               {page === 'inventory' ? <button className="button button-primary" onClick={() => setModal('new-material')}><Icon name="plus" size={17} /> Add material</button> : null}
-            </div>
+            </div>}
           </div>
 
           {loading ? <div className="loading-state"><div className="spinner" /> Loading shop data...</div> : <>
-            {page === 'dashboard' && <DashboardPage dashboard={dashboard} orders={orders} materials={lowStockMaterials} openOrder={(order) => { setSelectedOrder(order); setModal('order-detail') }} goTo={setPage} />}
+            {page === 'dashboard' && <DashboardPage dashboard={dashboard} orders={orders} materials={lowStockMaterials} reports={reports} openOrder={(order) => { setSelectedOrder(order); setModal('order-detail') }} goTo={setPage} />}
             {page === 'orders' && <OrdersPage orders={filteredOrders} search={search} setSearch={setSearch} filterStatus={filterStatus} setFilterStatus={setFilterStatus} openOrder={(order) => { setSelectedOrder(order); setModal('order-detail') }} />}
             {page === 'tickets' && <TicketsPage orders={filteredOrders} search={search} setSearch={setSearch} openOrder={(order) => { setSelectedOrder(order); setModal('order-detail') }} />}
             {page === 'production' && <ProductionPage orders={queue} advanceOrder={advanceOrder} openOrder={(order) => { setSelectedOrder(order); setModal('order-detail') }} />}

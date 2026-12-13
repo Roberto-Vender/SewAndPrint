@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite --configLoader native",
+    "dev:simulation": "vite --config vite.simulation.config.js",
     "build": "vite build",
+    "build:simulation": "vite build --config vite.simulation.config.js",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

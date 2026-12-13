@@ -27,7 +27,7 @@
 .login-eyebrow {
   margin: 0 0 8px;
   color: #66816f;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 750;
   letter-spacing: .14em;
 }
@@ -35,14 +35,14 @@
 .login-card h1 {
   margin: 0;
   color: #202a23;
-  font-size: 27px;
+  font-size: 29px;
   line-height: 1.2;
 }
 
 .login-intro {
   margin: 10px 0 25px;
   color: #6d756e;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .login-field {
@@ -50,7 +50,7 @@
   gap: 7px;
   margin-top: 16px;
   color: #38443b;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
 }
 
@@ -74,7 +74,7 @@
 .login-error {
   margin: 14px 0 0;
   color: #a52a2a;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .login-submit {
@@ -87,7 +87,7 @@
   color: white;
   cursor: pointer;
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -103,7 +103,7 @@
 .login-note {
   margin: 18px 0 0;
   color: #7b817b;
-  font-size: 12px;
+  font-size: 14px;
   text-align: center;
 }
 

@@ -1,5 +1,5 @@
 .counter {
-  font-size: 16px;
+  font-size: 18px;
   padding: 5px 10px;
   border-radius: 5px;
   color: var(--accent);
@@ -117,7 +117,7 @@
 
   a {
     color: var(--text-h);
-    font-size: 16px;
+    font-size: 18px;
     border-radius: 6px;
     background: var(--social-bg);
     display: flex;
@@ -191,11 +191,11 @@
 
 
 .jersey-size-field { min-width: 0; padding: 10px; border: 1px solid #e8ebe5; border-radius: 6px; background: #fff; }
-.jersey-size-field > strong { display: block; margin-bottom: 8px; color: #425349; font-size: 12px; }
-.jersey-size-field label { display: block; margin-top: 7px; color: #7a867d; font-size: 10px; }
+.jersey-size-field > strong { display: block; margin-bottom: 8px; color: #425349; font-size: 14px; }
+.jersey-size-field label { display: block; margin-top: 7px; color: #7a867d; font-size: 12px; }
 .jersey-size-field input { width: 100%; min-width: 0; margin-top: 4px; }
 
 
-.inventory-category-filter { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 20px 12px; color: #7a867d; font-size: 11px; }
+.inventory-category-filter { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 20px 12px; color: #7a867d; font-size: 13px; }
 .inventory-category-filter select { min-height: 32px; padding: 0 26px 0 10px; border: 1px solid #e6e9e2; border-radius: 5px; color: #59695f; background: white; }
 
